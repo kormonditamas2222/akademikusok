@@ -23,7 +23,7 @@ namespace akademikusok
             this.identitas = identitas;
         }
 
-        public int Id { get => id; set => id = value; }
+        public int Id { get => id; }
         public string Nev { get => nev; set => nev = value; }
         public string Nem { get => nem; set => nem = value; }
         public int? Szuletett { get => szuletett; set => szuletett = value; }
