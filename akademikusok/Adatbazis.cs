@@ -27,7 +27,10 @@ namespace akademikusok
                             while (reader.Read())
                             {
                                 int id = reader.GetInt32("id");
-                                Tag t = new(id, reader.GetString("nev"), reader.GetString("nem"), reader.GetInt32("szuletett"), reader.GetInt32("elhunyt"), reader.GetString("identitas"));
+                                int? szuletett = reader.IsDBNull(reader.GetOrdinal("szuletett")) ? null : reader.GetInt32("szuletett");
+                                int? elhunyt = reader.IsDBNull(reader.GetOrdinal("elhunyt")) ? null : reader.GetInt32("elhunyt");
+                                string? identitas = reader.IsDBNull(reader.GetOrdinal("identitas")) ? null : reader.GetString("identitas");
+                                Tag t = new(id, reader.GetString("nev"), reader.GetString("nem"), szuletett, elhunyt, identitas);
                                 tagok[id] = t;
                             }
                         }
